@@ -469,7 +469,7 @@ def handle_inline_query(inline_query: tg_types.InlineQuery) -> None:
     except Exception as exc:
         answer = f"Ошибка Groq: {exc}"
 
-    formatted_text = f"{answer}"
+    formatted_text = f"{answer}\n\nВопрос: {prompt}\nОтвет сгенерирован groq/{GROQ_MODEL}. Могут быть ошибки"
 
     result_id = hashlib.md5(f"{active_tag}:{prompt}".encode("utf-8")).hexdigest()[:16]
     result = tg_types.InlineQueryResultArticle(
