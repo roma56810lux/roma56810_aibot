@@ -8,12 +8,8 @@ import requests
 import telebot
 from telebot import types as tg_types
 
-BOT_TOKEN = os.environ.get(
-    "BOT_TOKEN", "9189165399:AAE6jBpTCQvqCBinxkNvGCP0bnBLFEay2Uo"
-)
-GROQ_API_KEY = os.environ.get(
-    "GROQ_API_KEY", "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"
-)
+BOT_TOKEN = os.environ.get("BOT_TOKEN", "")
+GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "")
 GROQ_MODEL = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b")
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 
@@ -43,6 +39,7 @@ bot = telebot.TeleBot(BOT_TOKEN, parse_mode=None)
 app = Flask(__name__)
 
 user_states: dict[int, dict] = {}
+last_panel_ids: dict[int, str] = {}
 state_lock = threading.Lock()
 
 
@@ -404,6 +401,29 @@ def handle_delete_callback(call: tg_types.CallbackQuery) -> None:
     )
 
 
+@bot.chosen_inline_handler(func=lambda chosen: True)
+def handle_chosen_inline(chosen: tg_types.ChosenInlineResult) -> None:
+    user_id = chosen.from_user.id
+
+    if chosen.result_id == "panel" and chosen.inline_message_id:
+        with state_lock:
+            last_panel_ids[user_id] = chosen.inline_message_id
+        return
+
+    with state_lock:
+        panel_msg_id = last_panel_ids.pop(user_id, None)
+
+    if panel_msg_id:
+        try:
+            bot.edit_message_text(
+                text="✓ Выбрано",
+                inline_message_id=panel_msg_id,
+                reply_markup=None,
+            )
+        except Exception:
+            pass
+
+
 @bot.inline_handler(func=lambda query: True)
 def handle_inline_query(inline_query: tg_types.InlineQuery) -> None:
     raw = (inline_query.query or "").strip()
@@ -474,6 +494,8 @@ def run_polling() -> None:
 
 
 if __name__ == "__main__":
+    if not BOT_TOKEN:
+        raise RuntimeError("Не задан BOT_TOKEN в переменных окружения.")
     ensure_default_profiles()
     polling_thread = threading.Thread(target=run_polling, daemon=True)
     polling_thread.start()
