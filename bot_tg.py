@@ -365,7 +365,7 @@ def build_panel_keyboard() -> tg_types.InlineKeyboardMarkup:
     profile_buttons = [
         tg_types.InlineKeyboardButton(
             text=p["title"],
-            switch_inline_query_current_chat=f"{p['tag']} *con1 ",
+            switch_inline_query_current_chat=f"{p['tag']} . ",
         )
         for p in profiles
     ]
