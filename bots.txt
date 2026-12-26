@@ -1,4 +1,3 @@
 #ask
-#tr
 #fix
 #code
