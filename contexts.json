@@ -23,6 +23,22 @@
     {
       "role": "assistant",
       "content": "Что именно интересует?"
+    },
+    {
+      "role": "user",
+      "content": "что"
+    },
+    {
+      "role": "assistant",
+      "content": "Что именно вы хотели бы узнать?"
+    },
+    {
+      "role": "user",
+      "content": "что буде"
+    },
+    {
+      "role": "assistant",
+      "content": "Чего именно? Пожалуйста, уточните, что вас интересует."
     }
   ]
 }
