@@ -7,6 +7,22 @@
     {
       "role": "assistant",
       "content": "Привет! Чем могу помочь?"
+    },
+    {
+      "role": "user",
+      "content": "приветик"
+    },
+    {
+      "role": "assistant",
+      "content": "Привет! Чем могу помочь?"
+    },
+    {
+      "role": "user",
+      "content": "что"
+    },
+    {
+      "role": "assistant",
+      "content": "Что именно интересует?"
     }
   ]
 }
